@@ -1,0 +1,41 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "miaolive2d1.moc3",
+		"Textures": [
+			"miaolive2d1.8192/texture_00.png"
+		],
+		"Physics": "miaolive2d1.physics3.json",
+		"DisplayInfo": "miaolive2d1.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "微笑",
+				"File": "expression1.exp3.json"
+			},
+			{
+				"Name": "害羞",
+				"File": "expression2.exp3.json"
+			},
+			{
+				"Name": "猫眼",
+				"File": "expression3.exp3.json"
+			},
+			{
+				"Name": "惊讶",
+				"File": "expression4.exp3.json"
+			}
+		]
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": []
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": []
+		}
+	]
+}

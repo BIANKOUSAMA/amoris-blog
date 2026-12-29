@@ -3,24 +3,30 @@ import type { PioConfig } from "../types/config";
 // Pio 看板娘配置
 export const pioConfig: PioConfig = {
 	enable: true, // 启用看板娘
-	models: ["/pio/models/NOIR/noir.model3.json"], // 默认模型路径
+	models: ["/pio/models/AMORIS/miaolive2d1.model3.json"], // 默认模型路径
 	position: "left", // 模型位置
 	width: 280, // 默认宽度
 	height: 250, // 默认高度
 	mode: "draggable", // 默认为可拖拽模式
 	hiddenOnMobile: true, // 默认在移动设备上隐藏
 	hideAboutMenu: false, // 隐藏内置 About 菜单按钮
+	menus: {
+		items: [
+			{ icon: "mdi:emoticon-happy-outline", label: "换个表情", action: "expression" },
+			{ icon: "mdi:bed", label: "让她休眠", action: "sleep" },
+		],
+	},
 	dialog: {
-		welcome: "Welcome to Mizuki Website!", // 欢迎词
+		welcome: "欢迎来到 Amoris 的小屋～", // 欢迎词
 		touch: [
-			"What are you doing?",
-			"Stop touching me!",
-			"HENTAI!",
-			"Don't bully me like that!",
+			"诶？摸我干嘛啦",
+			"别戳了别戳了",
+			"变态！",
+			"再戳我要生气了哦",
 		], // 触摸提示
-		home: "Click here to go back to homepage!", // 首页提示
-		skin: ["Want to see my new outfit?", "The new outfit looks great~"], // 换装提示
-		close: "QWQ See you next time~", // 关闭提示
-		link: "https://github.com/LyraVoid/Mizuki", // 关于链接
+		home: "点这里就能回首页啦", // 首页提示
+		skin: ["想看我换身衣服吗？", "这身好看吗～"], // 换装提示
+		close: "拜拜，下次再来玩呀～", // 关闭提示
+		link: "https://amoris.top/about/", // 关于链接
 	},
 };

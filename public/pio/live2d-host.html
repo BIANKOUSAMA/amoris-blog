@@ -19,10 +19,28 @@
   var layoutObserver = null;
   var layoutFrame = 0;
 
+  var expressionIndex = -1;
+
   var menuActions = {
     home: function() { parent.postMessage({ type: 'l2d-action', action: 'home' }, '*'); },
     scrollToTop: function() { parent.postMessage({ type: 'l2d-action', action: 'scrollToTop' }, '*'); },
     sleep: function(w) { w.sleep(); },
+    expression: function(w) {
+      try {
+        var api = w && w.l2d;
+        if (!api || typeof api.getExpressions !== 'function') return;
+        var list = api.getExpressions() || [];
+        if (!list.length) {
+          parent.postMessage({ type: 'l2d-expression', name: null, reason: 'none' }, '*');
+          return;
+        }
+        expressionIndex = (expressionIndex + 1) % list.length;
+        api.setExpression(list[expressionIndex]);
+        parent.postMessage({ type: 'l2d-expression', name: list[expressionIndex], index: expressionIndex }, '*');
+      } catch (err) {
+        console.error('Failed to switch expression:', err);
+      }
+    },
   };
 
   function notifyLoaded() {

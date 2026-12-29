@@ -1,0 +1,591 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "角度 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "",
+			"Name": "角度 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "角度 Z"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "左眼 开闭"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "",
+			"Name": "左眼 微笑"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "右眼 开闭"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "",
+			"Name": "右眼 微笑"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "眼珠 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "",
+			"Name": "眼珠 Y"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "",
+			"Name": "左眉 上下"
+		},
+		{
+			"Id": "ParamBrowLX",
+			"GroupId": "",
+			"Name": "左眉 左右"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "",
+			"Name": "右眉 上下"
+		},
+		{
+			"Id": "ParamBrowRX",
+			"GroupId": "",
+			"Name": "右眉 左右"
+		},
+		{
+			"Id": "ParamBrowLAngle",
+			"GroupId": "",
+			"Name": "左眉 角度"
+		},
+		{
+			"Id": "ParamBrowRAngle",
+			"GroupId": "",
+			"Name": "右眉 角度"
+		},
+		{
+			"Id": "ParamBrowLForm",
+			"GroupId": "",
+			"Name": "左眉 変形"
+		},
+		{
+			"Id": "ParamBrowRForm",
+			"GroupId": "",
+			"Name": "右眉 変形"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "嘴 变形"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "嘴 开闭"
+		},
+		{
+			"Id": "ParamCheek",
+			"GroupId": "",
+			"Name": "脸颊泛红"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "",
+			"Name": "身体旋转 X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "",
+			"Name": "身体旋转 Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "",
+			"Name": "身体旋转 Z"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "ParamBreath2",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "ParamHairFront",
+			"GroupId": "",
+			"Name": "摇动 前发1"
+		},
+		{
+			"Id": "ParamHairFront2",
+			"GroupId": "",
+			"Name": "摇动 前发2"
+		},
+		{
+			"Id": "ParamHairFront3",
+			"GroupId": "",
+			"Name": "摇动 前发Y"
+		},
+		{
+			"Id": "ParamHairFront4",
+			"GroupId": "",
+			"Name": "摇动 前发光Y"
+		},
+		{
+			"Id": "ParamHairFront5",
+			"GroupId": "",
+			"Name": "摇动 耳朵1"
+		},
+		{
+			"Id": "ParamHairFront7",
+			"GroupId": "",
+			"Name": "摇动 耳朵2"
+		},
+		{
+			"Id": "ParamHairSide",
+			"GroupId": "",
+			"Name": "摇动 侧发1"
+		},
+		{
+			"Id": "ParamHairSide2",
+			"GroupId": "",
+			"Name": "摇动 侧发2"
+		},
+		{
+			"Id": "ParamHairSide3",
+			"GroupId": "",
+			"Name": "摇动 侧发y"
+		},
+		{
+			"Id": "ParamHairBack",
+			"GroupId": "",
+			"Name": "摇动 后发1"
+		},
+		{
+			"Id": "ParamHairBack3",
+			"GroupId": "",
+			"Name": "摇动 后发2"
+		},
+		{
+			"Id": "ParamHairBack2",
+			"GroupId": "",
+			"Name": "摇动 后发y"
+		},
+		{
+			"Id": "ParamHairBack4",
+			"GroupId": "",
+			"Name": "摇动 躯干x"
+		},
+		{
+			"Id": "ParamHairBack5",
+			"GroupId": "",
+			"Name": "摇动 躯干y"
+		},
+		{
+			"Id": "ParamHairBack6",
+			"GroupId": "",
+			"Name": "摇动 领结x"
+		},
+		{
+			"Id": "ParamHairBack7",
+			"GroupId": "",
+			"Name": "摇动 领结y"
+		},
+		{
+			"Id": "ParamHairBack8",
+			"GroupId": "",
+			"Name": "摇动 铁环x"
+		},
+		{
+			"Id": "ParamHairBack9",
+			"GroupId": "",
+			"Name": "摇动 铁环y"
+		},
+		{
+			"Id": "ParamHairBack10",
+			"GroupId": "",
+			"Name": "摇动 外侧x"
+		},
+		{
+			"Id": "ParamHairBack11",
+			"GroupId": "",
+			"Name": "摇动 外侧y"
+		},
+		{
+			"Id": "ParamHairBack12",
+			"GroupId": "",
+			"Name": "摇动 装饰x"
+		},
+		{
+			"Id": "ParamHairBack13",
+			"GroupId": "",
+			"Name": "摇动 装饰y"
+		},
+		{
+			"Id": "ParamHairBack14",
+			"GroupId": "",
+			"Name": "摇动 肩带x"
+		},
+		{
+			"Id": "ParamHairBack15",
+			"GroupId": "",
+			"Name": "摇动 肩带y"
+		},
+		{
+			"Id": "ParamHairBack16",
+			"GroupId": "",
+			"Name": "摇动 袖带x"
+		},
+		{
+			"Id": "ParamHairBack17",
+			"GroupId": "",
+			"Name": "摇动 袖带y"
+		},
+		{
+			"Id": "ParamHairBack18",
+			"GroupId": "",
+			"Name": "摇动 衣领x"
+		},
+		{
+			"Id": "ParamHairBack19",
+			"GroupId": "",
+			"Name": "摇动 衣领y"
+		},
+		{
+			"Id": "ParamHairBack20",
+			"GroupId": "",
+			"Name": "摇动 右眼仁x"
+		},
+		{
+			"Id": "ParamHairBack21",
+			"GroupId": "",
+			"Name": "摇动 右眼仁y"
+		},
+		{
+			"Id": "ParamHairBack22",
+			"GroupId": "",
+			"Name": "摇动 左眼仁x"
+		},
+		{
+			"Id": "ParamHairBack23",
+			"GroupId": "",
+			"Name": "摇动 左眼仁y"
+		},
+		{
+			"Id": "ParamHairBack24",
+			"GroupId": "",
+			"Name": "摇动 左睫毛x"
+		},
+		{
+			"Id": "ParamHairBack25",
+			"GroupId": "",
+			"Name": "摇动 左睫毛y"
+		},
+		{
+			"Id": "ParamHairBack26",
+			"GroupId": "",
+			"Name": "摇动 右睫毛x"
+		},
+		{
+			"Id": "ParamHairBack27",
+			"GroupId": "",
+			"Name": "摇动 右睫毛y"
+		},
+		{
+			"Id": "ParamHairBack28",
+			"GroupId": "",
+			"Name": "摇动 高光x"
+		},
+		{
+			"Id": "ParamHairBack29",
+			"GroupId": "",
+			"Name": "摇动 高光y"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[0]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[1]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[2]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[3]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[4]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[5]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[6]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_8_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[7]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_9_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[8]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_10_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[9]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_11_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[10]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_12_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[11]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_13_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[12]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_14_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[13]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_15_ArtMesh57",
+			"GroupId": "ParamGroup",
+			"Name": "[14]尾巴"
+		},
+		{
+			"Id": "mask1",
+			"GroupId": "ParamGroup2",
+			"Name": "管理员喵"
+		},
+		{
+			"Id": "cateye",
+			"GroupId": "ParamGroup2",
+			"Name": "猫眼"
+		},
+		{
+			"Id": "tail1",
+			"GroupId": "ParamGroup2",
+			"Name": "尾巴"
+		},
+		{
+			"Id": "amoris",
+			"GroupId": "ParamGroup2",
+			"Name": "amolis喵"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+			"Name": "尾巴"
+		},
+		{
+			"Id": "ParamGroup2",
+			"GroupId": "",
+			"Name": "biaoqing"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "head",
+			"Name": "head"
+		},
+		{
+			"Id": "yifu",
+			"Name": "yifu"
+		},
+		{
+			"Id": "ArtMesh57_Skinning",
+			"Name": "尾巴(蒙皮)"
+		},
+		{
+			"Id": "Part8",
+			"Name": "尾巴(旋转)"
+		},
+		{
+			"Id": "tail",
+			"Name": "tail"
+		},
+		{
+			"Id": "masks",
+			"Name": "masks"
+		},
+		{
+			"Id": "toushi",
+			"Name": "toushi"
+		},
+		{
+			"Id": "Part",
+			"Name": "qian liuhai"
+		},
+		{
+			"Id": "Part2",
+			"Name": "right-yanjing"
+		},
+		{
+			"Id": "Part4",
+			"Name": "left-yanjing"
+		},
+		{
+			"Id": "Part6",
+			"Name": "zhong liuhai"
+		},
+		{
+			"Id": "nose",
+			"Name": "nose"
+		},
+		{
+			"Id": "mouth",
+			"Name": "mouth"
+		},
+		{
+			"Id": "face",
+			"Name": "face"
+		},
+		{
+			"Id": "erduo",
+			"Name": "erduo"
+		},
+		{
+			"Id": "Part7",
+			"Name": "hou liuhai"
+		},
+		{
+			"Id": "Part3",
+			"Name": "tong kong 副本"
+		},
+		{
+			"Id": "Part5",
+			"Name": "tong kong"
+		},
+		{
+			"Id": "limian",
+			"Name": "limian"
+		},
+		{
+			"Id": "ling",
+			"Name": "ling"
+		}
+	],
+	"CombinedParameters": [
+		[
+			"ParamAngleX",
+			"ParamAngleY"
+		],
+		[
+			"ParamMouthForm",
+			"ParamMouthOpenY"
+		],
+		[
+			"ParamBodyAngleX",
+			"ParamBodyAngleY"
+		],
+		[
+			"ParamHairFront",
+			"ParamHairFront2"
+		],
+		[
+			"ParamHairFront5",
+			"ParamHairFront7"
+		],
+		[
+			"ParamHairSide",
+			"ParamHairSide2"
+		],
+		[
+			"ParamHairBack",
+			"ParamHairBack3"
+		],
+		[
+			"ParamHairBack4",
+			"ParamHairBack5"
+		],
+		[
+			"ParamHairBack6",
+			"ParamHairBack7"
+		],
+		[
+			"ParamHairBack8",
+			"ParamHairBack9"
+		],
+		[
+			"ParamHairBack10",
+			"ParamHairBack11"
+		],
+		[
+			"ParamHairBack12",
+			"ParamHairBack13"
+		],
+		[
+			"ParamHairBack14",
+			"ParamHairBack15"
+		],
+		[
+			"ParamHairBack16",
+			"ParamHairBack17"
+		],
+		[
+			"ParamHairBack18",
+			"ParamHairBack19"
+		],
+		[
+			"ParamHairBack20",
+			"ParamHairBack21"
+		],
+		[
+			"ParamHairBack22",
+			"ParamHairBack23"
+		],
+		[
+			"ParamHairBack24",
+			"ParamHairBack25"
+		],
+		[
+			"ParamHairBack26",
+			"ParamHairBack27"
+		],
+		[
+			"ParamHairBack28",
+			"ParamHairBack29"
+		]
+	]
+}

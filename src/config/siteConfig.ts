@@ -162,15 +162,14 @@ export const siteConfig: SiteConfig = {
 
 		homeText: {
 			enable: true,
-			title: "わたしの部屋",
+			title: "我的小屋",
 			switchable: true,
 
 			subtitle: [
-				"特別なことはないけど、君がいると十分です",
-				"今でもあなたは私の光",
-				"君ってさ、知らないうちに私の毎日になってたよ",
-				"君と話すと、なんか毎日がちょっと楽しくなるんだ",
-				"今日はなんでもない日。でも、ちょっとだけいい日",
+				"空你几喵姆喵姆~",
+				"欢迎来到 Amoris 的小屋",
+				"今天也要好好生活呀",
+				"随便逛逛，别客气~",
 			],
 			typewriter: {
 				enable: true, // 启用副标题打字机效果

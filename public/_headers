@@ -21,7 +21,15 @@
 
 /pio/*
   ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600
+
+/pio/live2d-host.html
+  ! Cache-Control
+  Cache-Control: no-cache
+
+/pio/live2d-host
+  ! Cache-Control
+  Cache-Control: no-cache
 
 /images/*
   ! Cache-Control

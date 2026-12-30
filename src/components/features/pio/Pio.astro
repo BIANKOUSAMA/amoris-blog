@@ -47,7 +47,24 @@ if (config.menus?.items && config.menus.items.length > 0) {
 	};
 }
 
-if (Object.keys(tipsData).length > 0) {
+// 自定义「台词 ↔ 表情」联动：由 iframe 宿主页接管气泡，库内置 tips 关掉以免出现两套气泡
+const hasExpressionLines =
+	!!config.expressionLines && config.expressionLines.length > 0;
+
+if (hasExpressionLines) {
+	widgetConfig._exprLines = config.expressionLines!.map(
+		({ expression, lines }) => ({ expression, lines }),
+	);
+	widgetConfig._speech = {
+		enable: config.speech?.enable ?? true,
+		duration: config.speech?.duration ?? 3600,
+	};
+	const welcome = config.dialog?.welcome;
+	widgetConfig._welcome = Array.isArray(welcome) ? welcome[0] : welcome;
+	if (!Array.isArray(widgetConfig.model)) {
+		(widgetConfig.model as Record<string, unknown>).tips = false;
+	}
+} else if (Object.keys(tipsData).length > 0) {
 	if (!Array.isArray(widgetConfig.model)) {
 		(widgetConfig.model as Record<string, unknown>).tips = tipsData;
 	}

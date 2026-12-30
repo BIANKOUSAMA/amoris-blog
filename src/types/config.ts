@@ -538,6 +538,16 @@ export interface PioConfig {
 		}[];
 		align?: "left" | "right"; // 菜单对齐方式
 	};
+	// 台词与表情联动：每条台词绑定模型的表情名，说话时同步切换表情
+	expressionLines?: {
+		expression: string; // 表情名，需与模型 .model3.json 的 Expressions.Name 一致
+		lines: string[]; // 该表情对应的台词
+	}[];
+	// 点击看板娘时随机说话的开关与气泡停留时长
+	speech?: {
+		enable?: boolean; // 默认 true
+		duration?: number; // 气泡停留时长（ms），默认 3600
+	};
 }
 
 /**

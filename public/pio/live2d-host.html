@@ -21,6 +21,113 @@
 
   var expressionIndex = -1;
 
+  // ---- 台词 ↔ 表情联动 ----
+  var exprLines = []; // [{ expression, lines: [] }]
+  var speechCfg = { enable: true, duration: 3600 };
+  var welcomeText = '';
+  var bubbleEl = null;
+  var bubbleTimer = 0;
+
+  function ensureBubble() {
+    if (bubbleEl) return bubbleEl;
+    bubbleEl = document.createElement('div');
+    bubbleEl.id = 'l2d-speech';
+    bubbleEl.style.cssText = [
+      'position: fixed',
+      'left: 50%',
+      'top: 10px',
+      'transform: translateX(-50%) translateY(-6px)',
+      'max-width: 250px',
+      'padding: 9px 14px',
+      'border-radius: 14px',
+      'background: linear-gradient(135deg, #8fb8ff, #9d8cff)',
+      'color: #fff',
+      'font-size: 13px',
+      'line-height: 1.45',
+      'font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
+      'box-shadow: 0 6px 18px rgba(80, 110, 200, 0.28)',
+      'opacity: 0',
+      'transition: opacity .25s ease, transform .25s ease',
+      'pointer-events: none',
+      'z-index: 9999',
+      'display: none',
+      'text-align: center',
+    ].join(';');
+    document.body.appendChild(bubbleEl);
+    return bubbleEl;
+  }
+
+  function hideSpeech() {
+    if (!bubbleEl) return;
+    clearTimeout(bubbleTimer);
+    bubbleEl.style.opacity = '0';
+    bubbleEl.style.transform = 'translateX(-50%) translateY(-6px)';
+    bubbleTimer = setTimeout(function () {
+      if (bubbleEl) bubbleEl.style.display = 'none';
+    }, 260);
+  }
+
+  function showSpeech(text) {
+    if (!speechCfg.enable || !text) return;
+    var el = ensureBubble();
+    clearTimeout(bubbleTimer);
+    el.style.display = 'block';
+    el.textContent = text;
+    requestAnimationFrame(function () {
+      el.style.opacity = '1';
+      el.style.transform = 'translateX(-50%) translateY(0)';
+    });
+    bubbleTimer = setTimeout(hideSpeech, speechCfg.duration || 3600);
+  }
+
+  function setExpressionByName(name) {
+    if (!widgetInstance || !widgetInstance.l2d) return false;
+    try {
+      widgetInstance.l2d.setExpression(name);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function linesFor(name) {
+    for (var i = 0; i < exprLines.length; i++) {
+      if (exprLines[i].expression === name) return exprLines[i].lines || [];
+    }
+    return [];
+  }
+
+  // 点看板娘：随机挑一句，并切到这句对应的表情
+  function speakRandom() {
+    if (!exprLines.length) return;
+    var group = exprLines[Math.floor(Math.random() * exprLines.length)];
+    var lines = group.lines || [];
+    if (!lines.length) return;
+    setExpressionByName(group.expression);
+    showSpeech(lines[Math.floor(Math.random() * lines.length)]);
+  }
+
+  // 菜单换表情时，补一句该表情的台词
+  function speakForExpression(name) {
+    var lines = linesFor(name);
+    if (!lines.length) {
+      hideSpeech();
+      return;
+    }
+    showSpeech(lines[Math.floor(Math.random() * lines.length)]);
+  }
+
+  // 绑定模型画布的点击（点一下说话）
+  function bindSpeech() {
+    var cvs = document.querySelector('canvas');
+    if (!cvs || cvs.__l2dSpeechBound) return;
+    cvs.__l2dSpeechBound = true;
+    cvs.addEventListener('click', function () {
+      if (widgetInstance && widgetInstance.l2d && widgetInstance.l2d.sleep) return;
+      speakRandom();
+    });
+  }
+
   var menuActions = {
     home: function() { parent.postMessage({ type: 'l2d-action', action: 'home' }, '*'); },
     scrollToTop: function() { parent.postMessage({ type: 'l2d-action', action: 'scrollToTop' }, '*'); },
@@ -36,6 +143,7 @@
         }
         expressionIndex = (expressionIndex + 1) % list.length;
         api.setExpression(list[expressionIndex]);
+        speakForExpression(list[expressionIndex]);
         parent.postMessage({ type: 'l2d-expression', name: list[expressionIndex], index: expressionIndex }, '*');
       } catch (err) {
         console.error('Failed to switch expression:', err);
@@ -60,6 +168,7 @@
     var minTop = viewportHeight - baseContentHeight;
     document.body.querySelectorAll('*').forEach(function(el) {
       if (!el.getBoundingClientRect || /^(SCRIPT|STYLE)$/.test(el.tagName)) return;
+      if (el.id === 'l2d-speech') return; // 气泡是浮层，不参与 iframe 高度测量
       var style = getComputedStyle(el);
       if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return;
       var paintsBox =
@@ -124,6 +233,10 @@
     var config = e.data.config;
     var configKey = JSON.stringify(config);
 
+    exprLines = config._exprLines || [];
+    speechCfg = config._speech || { enable: true, duration: 3600 };
+    welcomeText = config._welcome || '';
+
     if (widgetInstance && activeConfigKey === configKey) {
       if (widgetLoaded) notifyLoaded();
       return;
@@ -170,6 +283,11 @@
       notifyLoaded();
       observeWidgetLayout();
       scheduleLayoutMeasurement();
+      bindSpeech();
+      if (welcomeText) {
+        if (exprLines.length) setExpressionByName(exprLines[0].expression);
+        showSpeech(welcomeText);
+      }
     });
   });
 

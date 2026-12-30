@@ -68,36 +68,65 @@ const style = Astro.props.style;
 </WidgetLayout>
 
 <script>
-	function closeAnnouncement() {
-		// 通过data-id属性找到整个widget-layout元素
-		const widgetLayouts = document.querySelectorAll(
-			'widget-layout[data-id="announcement"]',
-		);
-		if (widgetLayouts.length > 0) {
-			widgetLayouts.forEach((widget) => {
-				// 隐藏整个widget-layout元素
-				(widget as HTMLElement).style.display = "none";
-			});
-			// 保存关闭状态到localStorage
-			localStorage.setItem("announcementClosed", "true");
+	// 关闭后隐藏 24 小时，到期自动重新出现
+	const ANNOUNCEMENT_CLOSED_AT_KEY = "announcementClosedAt";
+	const ANNOUNCEMENT_HIDE_DURATION = 24 * 60 * 60 * 1000;
+	const ANNOUNCEMENT_SELECTOR = 'widget-layout[data-id="announcement"]';
+
+	function getAnnouncementClosedAt(): number {
+		const raw = localStorage.getItem(ANNOUNCEMENT_CLOSED_AT_KEY);
+		if (raw) {
+			const ts = Number(raw);
+			if (Number.isFinite(ts) && ts > 0) {
+				return ts;
+			}
+			localStorage.removeItem(ANNOUNCEMENT_CLOSED_AT_KEY);
+			return 0;
+		}
+		// 兼容旧版本的布尔标记：视为已过期，直接恢复显示
+		if (localStorage.getItem("announcementClosed") === "true") {
+			localStorage.removeItem("announcementClosed");
+		}
+		return 0;
+	}
+
+	function applyAnnouncementState() {
+		const widgetLayouts = document.querySelectorAll(ANNOUNCEMENT_SELECTOR);
+		if (widgetLayouts.length === 0) {
+			return;
+		}
+
+		const closedAt = getAnnouncementClosedAt();
+		const stillHidden =
+			closedAt > 0 && Date.now() - closedAt < ANNOUNCEMENT_HIDE_DURATION;
+
+		widgetLayouts.forEach((widget) => {
+			(widget as HTMLElement).style.display = stillHidden ? "none" : "";
+		});
+
+		if (closedAt > 0 && !stillHidden) {
+			// 24 小时已过，清掉记录，下次关闭重新计时
+			localStorage.removeItem(ANNOUNCEMENT_CLOSED_AT_KEY);
 		}
 	}
 
-	// 页面加载时检查是否已关闭
-	document.addEventListener("DOMContentLoaded", function () {
-		const widgetLayouts = document.querySelectorAll(
-			'widget-layout[data-id="announcement"]',
-		);
-
-		if (
-			widgetLayouts.length > 0 &&
-			localStorage.getItem("announcementClosed") === "true"
-		) {
+	function closeAnnouncement() {
+		const widgetLayouts = document.querySelectorAll(ANNOUNCEMENT_SELECTOR);
+		if (widgetLayouts.length > 0) {
 			widgetLayouts.forEach((widget) => {
 				(widget as HTMLElement).style.display = "none";
 			});
+			localStorage.setItem(
+				ANNOUNCEMENT_CLOSED_AT_KEY,
+				String(Date.now()),
+			);
 		}
-	});
+	}
+
+	document.addEventListener("DOMContentLoaded", applyAnnouncementState);
+	document.addEventListener("astro:page-load", applyAnnouncementState);
+	document.addEventListener("swup:contentReplaced", applyAnnouncementState);
+	applyAnnouncementState();
 
 	// 使公告栏函数全局可用
 	window.closeAnnouncement = closeAnnouncement;

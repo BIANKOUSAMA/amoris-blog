@@ -12,7 +12,6 @@ export const pioConfig: PioConfig = {
 	hideAboutMenu: false, // 隐藏内置 About 菜单按钮
 	menus: {
 		items: [
-			{ icon: "mdi:emoticon-happy-outline", label: "换个表情", action: "expression" },
 			{ icon: "mdi:bed", label: "让她休眠", action: "sleep" },
 		],
 	},
@@ -31,7 +30,6 @@ export const pioConfig: PioConfig = {
 			expression: "害羞",
 			lines: [
 				"诶…别一直盯着我看啦…",
-				"夸、夸我的话，我会不好意思的…",
 				"别戳了别戳了",
 			],
 		},
@@ -39,8 +37,6 @@ export const pioConfig: PioConfig = {
 			expression: "猫眼",
 			lines: [
 				"哦？又在偷偷看哪儿呢～",
-				"这个眼神…好像有点危险喵？",
-				"变态！",
 				"再戳我要生气了哦",
 			],
 		},
@@ -49,7 +45,6 @@ export const pioConfig: PioConfig = {
 			lines: [
 				"欸？！你什么时候来的！",
 				"哇…这个 bug 怎么自己好了？！",
-				"诶？摸我干嘛啦",
 			],
 		},
 	],

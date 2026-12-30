@@ -215,11 +215,6 @@ export const navBarConfig: NavBarConfig = {
 					icon: "material-symbols:work",
 				},
 				{
-					name: "商城演示",
-					url: "/mall/",
-					icon: "material-symbols:storefront",
-				},
-				{
 					name: "Skills",
 					url: "/skills/",
 					icon: "material-symbols:psychology",

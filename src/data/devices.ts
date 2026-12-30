@@ -14,23 +14,24 @@ export type DeviceCategory = Record<string, Device[]> & {
 };
 
 export const devicesData: DeviceCategory = {
-	OnePlus: [
+	手机: [
 		{
-			name: "OnePlus 13T",
-			image: "/images/device/oneplus13t.webp",
-			specs: "Gray / 16G + 1TB",
-			description: "Flagship performance, Hasselblad imaging, 80W SuperVOOC.",
-			link: "https://www.oneplus.com/cn/13t",
+			name: "Redmi K80 至尊版",
+			image: "",
+			specs: "天玑 9400+ / 6.83″ 1.5K 144Hz",
+			description:
+				"主力机，看番、刷 B 站、追消息都靠它。",
+			link: "https://www.mi.com/redmik80ultra",
 		},
 	],
-	Router: [
+	电脑: [
 		{
-			name: "GL-MT3000",
-			image: "/images/device/mt3000.webp",
-			specs: "1000Mbps / 2.5G",
+			name: "机械革命 极光 X Pro",
+			image: "/images/device/mechrevo-jiguang-x-pro.webp",
+			specs: "16″ 2.5K 高刷 / 酷睿 HX + RTX 独显",
 			description:
-				"Portable WiFi 6 router suitable for business trips and home use.",
-			link: "https://www.gl-inet.cn/products/gl-mt3000/",
+				"写代码、跑 ComfyUI 出图、训练 LoRA 和交深度学习作业都在这台机器上。",
+			link: "https://www.mechrevo.com/",
 		},
 	],
 };
